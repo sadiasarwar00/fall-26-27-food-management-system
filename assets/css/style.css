@@ -1,0 +1,814 @@
+/* =====================================================================
+   Khabar Ghor Food Management System  -  style.css
+   ---------------------------------------------------------------------
+   ONE external style sheet, linked from the <head> of every page.
+   Look: warm cream pages, a deep green sidebar, orange highlights,
+   serif headings (like a printed menu) and rounded shapes.
+
+   Sections in this file:
+     1. Reset and page defaults       6. Tables
+     2. Sidebar menu                  7. Badges and messages
+     3. Layout (content, cards)       8. Bars and order steps
+     4. Forms                         9. Home, login and sign up pages
+     5. Buttons
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. RESET AND PAGE DEFAULTS
+   box-sizing: border-box makes width include padding and border
+   --------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2B2118;
+  background-color: #FBF7F0;
+}
+
+/* Headings use a serif font, like a printed menu */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  color: #1F4D3F;
+}
+
+h1 { font-size: 2rem;    margin-bottom: 6px; }
+h2 { font-size: 1.4rem;  margin: 28px 0 12px; }
+h3 { font-size: 1.1rem;  margin-bottom: 8px; }
+
+.sub {
+  color: #7A6C5D;
+  margin-bottom: 24px;
+}
+
+a {
+  color: #C2410C;
+}
+
+a:hover {
+  color: #9A3412;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. SIDEBAR MENU
+   A tall green column on the left. It stays in place while the page
+   scrolls (position: sticky + height: 100vh).
+   --------------------------------------------------------------------- */
+.layout {
+  display: flex;                  /* sidebar left, content right */
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 16px 24px 16px;
+  background-color: #1F4D3F;
+}
+
+.brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: bold;
+  line-height: 1.2;
+  color: white;
+  padding: 0 10px;
+}
+
+/* The user type (Customer Panel, Waiter, ...) is small capital text */
+.role {
+  padding: 0 10px;
+  margin: 6px 0 26px 0;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #FFB36B;
+}
+
+.sidebar a {
+  display: block;                 /* one link per line */
+  color: #DCEBE4;
+  font-size: 0.97rem;
+  padding: 11px 14px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.25s;
+}
+
+.sidebar a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: white;
+}
+
+/* The page you are on */
+.sidebar a.active {
+  background-color: #E8590C;
+  color: white;
+  font-weight: 600;
+}
+
+/* Log out sits at the bottom of the sidebar, as an outlined button */
+.sidebar a.logout {
+  margin-top: auto;               /* pushes it to the bottom */
+  text-align: center;
+  border: 1px solid #6FA08E;
+  color: white;
+}
+
+.sidebar a.logout:hover {
+  background-color: white;
+  color: #1F4D3F;
+}
+
+/* Small screens: the sidebar becomes a bar at the top */
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 4px;
+  }
+  .brand {
+    font-size: 1.3rem;
+    padding: 0 10px 0 0;
+  }
+  .role {
+    margin: 0 12px 0 0;
+  }
+  .sidebar a {
+    margin: 0;
+    padding: 7px 12px;
+    font-size: 0.9rem;
+  }
+  .sidebar a.logout {
+    margin-top: 0;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   3. LAYOUT: CONTENT AND CARDS
+   --------------------------------------------------------------------- */
+.content {
+  flex: 1;                        /* takes all the space next to the sidebar */
+  min-width: 0;                   /* lets wide tables scroll instead of stretching */
+  max-width: 1150px;
+  padding: 40px 44px;
+}
+
+/* A white box with rounded corners and a thin warm border */
+.card {
+  background-color: white;
+  border: 1px solid #EFE3D3;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(80, 50, 20, 0.06);
+  padding: 22px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #E3D5C3;   /* like a menu divider */
+}
+
+.card p {
+  margin-bottom: 4px;
+}
+
+.card ul {
+  margin: 10px 0 16px 20px;
+  font-size: 0.93rem;
+}
+
+/* Cards in a responsive grid: they wrap onto new lines on small screens */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+/* Cards that are links (dashboard tiles): lift up when hovered */
+.card.link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-top: 5px solid #E8590C;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card.link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(80, 50, 20, 0.14);
+}
+
+.big {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #E8590C;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. FORMS
+   --------------------------------------------------------------------- */
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #5B4D3F;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #E3D5C3;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #2B2118;
+  background-color: white;
+}
+
+/* :focus keeps the selected field clearly visible for keyboard users */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #FFD8B5;
+  border-color: #E8590C;
+}
+
+textarea {
+  resize: none;
+}
+
+/* A form on a panel page is a white box */
+.content form {
+  background-color: white;
+  border: 1px solid #EFE3D3;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(80, 50, 20, 0.06);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+/* A form with no labels (search boxes) puts its fields in one row */
+.content form:not(:has(label)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.content form:not(:has(label)) input,
+.content form:not(:has(label)) select {
+  flex: 1;
+  width: auto;
+  min-width: 180px;
+}
+
+/* Red error text shown under a field by JavaScript validation */
+.error {
+  display: block;
+  color: #B42318;
+  font-size: 0.85rem;
+  min-height: 1em;
+}
+
+/* Search box above a table (made by tables.js) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toolbar input {
+  flex: 2;
+  min-width: 200px;
+}
+
+.toolbar select {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Add / Edit row above a table (made by tables.js) */
+.addrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #EFE3D3;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.addrow input {
+  flex: 1;
+  width: auto;
+  min-width: 120px;
+}
+
+.addrow .error {
+  flex-basis: 100%;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. BUTTONS
+   Pill shaped (border-radius: 999px), darker on hover
+   --------------------------------------------------------------------- */
+button,
+.btn {
+  display: inline-block;
+  background-color: #E8590C;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s, transform 0.15s;
+}
+
+button:hover,
+.btn:hover {
+  background-color: #C2410C;
+  color: white;
+}
+
+button:active,
+.btn:active {
+  transform: scale(0.97);
+}
+
+button:focus,
+.btn:focus {
+  outline: 3px solid #FFD8B5;
+}
+
+button:disabled {
+  background-color: #CFC6BA;
+  cursor: not-allowed;
+}
+
+/* A button after a field or a paragraph needs some space */
+label ~ button,
+.card button,
+.content form button {
+  margin-top: 16px;
+}
+
+.content form:not(:has(label)) button,
+.addrow button,
+.row button,
+td button {
+  margin-top: 0;
+}
+
+/* Grey / outlined button for Cancel and similar actions */
+button.secondary {
+  background-color: white;
+  color: #5B4D3F;
+  border: 1px solid #D9C9B8;
+}
+
+button.secondary:hover {
+  background-color: #F5EDE2;
+  color: #2B2118;
+}
+
+button.del {
+  background-color: #B42318;
+}
+
+button.del:hover {
+  background-color: #8E1B12;
+}
+
+.btn-small,
+button.small,
+td button {
+  padding: 5px 14px;
+  font-size: 0.82rem;
+}
+
+td button {
+  margin: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. TABLES
+   A light header with small capital letters, no heavy colours
+   --------------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;              /* wide tables scroll inside the page */
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;     /* needed for rounded corners */
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 0.93rem;
+  background-color: white;
+  border: 1px solid #EFE3D3;
+  border-radius: 16px;
+}
+
+th {
+  background-color: #FFF0DF;
+  color: #7C2D12;
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 2px solid #F5D9B8;
+}
+
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #F4EBDD;
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+  border-bottom: none;
+}
+
+/* A table with the title in the first column (Contact Us) */
+tbody th {
+  background-color: #FFF8EE;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #F4EBDD;
+  width: 30%;
+}
+
+tbody tr:hover td {
+  background-color: #FFFAF3;
+}
+
+.empty {
+  text-align: center;
+  color: #9A8B7A;
+  padding: 22px;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. BADGES AND MESSAGES
+   Soft coloured labels: tinted background, dark text of the same colour
+   --------------------------------------------------------------------- */
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #555555;
+  background-color: #ECE7DF;
+  white-space: nowrap;
+}
+
+.badge.ok   { background-color: #DDF3E2; color: #1B5E20; }
+.badge.warn { background-color: #FFF0BF; color: #8A5A00; }
+.badge.bad  { background-color: #FDE1DD; color: #B42318; }
+.badge.info { background-color: #DCEAFF; color: #1556A8; }
+
+/* Result and message lines written by JavaScript */
+.note {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #7A6C5D;
+}
+
+p.ok,
+.msg {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-top: 14px;
+  background-color: #DDF3E2;
+  color: #1B5E20;
+}
+
+.msg:empty {
+  display: none;
+}
+
+.note a {
+  font-weight: 600;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. BARS AND ORDER STEPS
+   --------------------------------------------------------------------- */
+
+/* Horizontal bar chart: each bar's width is set with style.width */
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.row div:first-child {
+  width: 150px;                   /* the label */
+  font-size: 0.92rem;
+}
+
+.row .bar {
+  flex: 1;                        /* the bar uses the space left */
+}
+
+.bar {
+  background-color: #F4EBDD;
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background-color: #1F4D3F;
+  border-radius: 999px;
+  transition: width 0.6s;
+}
+
+.bar.gold span {
+  background-color: #E8590C;
+}
+
+/* Order steps (customer Track Order page) */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.steps li {
+  border: 1px solid #EFE3D3;
+  border-top: 5px solid #E3D5C3;
+  border-radius: 14px;
+  background-color: white;
+  padding: 16px;
+  text-align: center;
+  color: #9A8B7A;
+}
+
+.steps li.done {
+  border-top-color: #2E7D32;
+  color: #2B2118;
+}
+
+.steps li.current {
+  border-top-color: #E8590C;
+  background-color: #FFF4E8;
+  color: #9A3412;
+  font-weight: bold;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. HOME, LOGIN AND SIGN UP PAGES
+   --------------------------------------------------------------------- */
+
+/* HOME PAGE: the title, text and search box at the top of <main id="top"> */
+#top > h1 {
+  font-size: 2.8rem;
+  color: #1F4D3F;
+}
+
+#top > h1 + p {
+  max-width: 620px;
+  font-size: 1.1rem;
+  color: #7A6C5D;
+  margin-bottom: 22px;
+}
+
+/* A big search box with a soft shadow */
+#top > .toolbar {
+  padding: 10px;
+  margin-bottom: 30px;
+  background-color: white;
+  border: 1px solid #EFE3D3;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(80, 50, 20, 0.1);
+}
+
+#top > .toolbar input,
+#top > .toolbar select {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  background-color: #FBF7F0;
+}
+
+#top > .toolbar input {
+  flex: 3;
+}
+
+#top > .toolbar select {
+  flex: 1;
+}
+
+/* Home page sections: serif heading with an orange bar */
+#top > section {
+  padding-top: 36px;
+}
+
+#top > section > h2 {
+  margin: 0 0 6px 0;
+  padding-left: 14px;
+  border-left: 5px solid #E8590C;
+}
+
+#top > section > .sub {
+  padding-left: 19px;
+}
+
+/* The first row of cards under the search box */
+#top > .grid .card .big {
+  display: inline-block;
+  width: 46px;
+  height: 46px;
+  line-height: 46px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background-color: #FFE8D1;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+/* "Who is it for" cards */
+#who .card {
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+#who .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(80, 50, 20, 0.14);
+}
+
+#who .card .btn {
+  margin: 4px 4px 0 0;
+}
+
+/* Call-to-action: the last section on the home page */
+#top > section:last-of-type {
+  margin-top: 40px;
+  padding: 36px 28px;
+  border-radius: 20px;
+  background-color: #1F4D3F;
+  text-align: center;
+}
+
+#top > section:last-of-type h2 {
+  padding-left: 0;
+  border-left: none;
+  color: white;
+}
+
+#top > section:last-of-type .sub {
+  padding-left: 0;
+  color: #CFE5DB;
+}
+
+#top > section:last-of-type .btn {
+  margin: 6px;
+}
+
+#top > section:last-of-type .btn + .btn {
+  background-color: transparent;
+  border: 2px solid #6FA08E;
+  padding: 8px 22px;
+}
+
+/* The copyright line at the end of the home page */
+#top > p:last-of-type {
+  margin: 30px 0 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #9A8B7A;
+}
+
+/* LOGIN AND SIGN UP: a centred white box */
+.auth {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background-color: #FBF7F0;
+}
+
+.auth form {
+  background-color: white;
+  border: 1px solid #EFE3D3;
+  border-top: 6px solid #E8590C;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(80, 50, 20, 0.1);
+  padding: 34px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   10. EXTRA RULES FOR CLASSES USED BY THE PHP PAGES
+   --------------------------------------------------------------------- */
+
+/* Success and error messages */
+.alert { padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; }
+.alert-success { background-color: #DDF3E2; color: #1B5E20; }
+.alert-error   { background-color: #FDE1DD; color: #B42318; }
+
+/* Cancel / delete buttons */
+button.danger       { background-color: #B42318; }
+button.danger:hover { background-color: #8E1B12; }
+
+/* Small forms inside tables and cards: no white box around them */
+.content form.inline {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+}
+.content form.inline input,
+.content form.inline select { width: auto; min-width: 0; padding: 5px 10px; }
+.content form.inline button { margin-top: 0; }
+
+.card.wide { margin-bottom: 14px; }
+
+/* Header rows written without <thead> */
+tbody th:not(:only-of-type) {
+  width: auto;
+  background-color: #FFF0DF;
+  border-bottom: 2px solid #F5D9B8;
+}
+
+/* Pop-up message made by ajax.js */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background-color: #1F4D3F;
+  color: white;
+}
